@@ -1,0 +1,13 @@
+CVFR Nav web planner — © 2026 idra Technologies Ltd. All rights reserved. For personal use only.
+
+The files in this repository are the published, built web planner. No licence is granted to copy, modify or
+redistribute them; the planner may not be copied or redistributed without permission.
+
+Third-party material, under its own terms (the texts beside it):
+- osm-base.cvfrosm — © OpenStreetMap contributors, Open Database License 1.0 (ODbL.txt); published plain.
+- relief.cvfrdem — Copernicus GLO-30 DEM (© DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, provided
+  under COPERNICUS by the European Union and ESA); spot heights' names © OpenStreetMap contributors (ODbL).
+- Inter (SIL Open Font License, vendor/inter/LICENSE), Lucide (ISC, vendor/lucide/LICENSE),
+  browser_wasi_shim (MIT / Apache-2.0, vendor/browser_wasi_shim/), the Swift runtime, wasi-libc and LLVM's runtimes
+  (licenses/).
+- The aeronautical data: the Civil Aviation Authority of Israel's AIP, as extracted by CVFR Nav.

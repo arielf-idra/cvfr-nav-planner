@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>globalThis.CVFR_CLOUDKIT_TOKEN = "8782ef7b05c579bb157728abef93df8ebcce0becffbd657ac7b1103507cf5e9c";globalThis.CVFR_CLOUDKIT_ENV = "production";globalThis.CVFR_GOOGLE_CLIENT_ID = "74984661269-hri10otf1nbenpkr4rpcrjq5ijgjne7k.apps.googleusercontent.com";globalThis.CVFR_USAGE_URL = "https://cvfrnav-weather-api.vercel.app/api/attest/usage";globalThis.CVFR_BUILD = "web-20261205-0557";globalThis.CVFR_WEB_KEY_ID = "4dab4c193614b9cd51d7169aa2141161";globalThis.CVFR_WEATHER_URL = "https://cvfrnav-weather-api.vercel.app/api/weather-brief";globalThis.CVFR_NOTAMS_URL = "https://cvfrnav-weather-api.vercel.app/api/notams?region=il";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.apple-cloudkit.com https://accounts.google.com/gsi/ 'sha256-F+wlnC6RyqsRtOXNMFcKMj9yEAEgdx7vSkYs/bZZ7Fs='; connect-src 'self' https://api.apple-cloudkit.com https://*.icloud-content.com https://cdn.apple-cloudkit.com https://accounts.google.com https://www.googleapis.com https://oauth2.googleapis.com https://api.open-meteo.com https://cvfrnav-weather-api.vercel.app; frame-src blob: https://accounts.google.com https://idmsa.apple.com https://*.apple-cloudkit.com; img-src 'self' data: blob: https://accounts.google.com https://view.eumetsat.int; style-src 'self' 'unsafe-inline' https://accounts.google.com https://cdn.apple-cloudkit.com; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="copyright" content="© 2026 idra Technologies Ltd. All rights reserved.">
+<title>CVFR Nav</title>
+<link rel="stylesheet" href="style.min.css">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-card" id="gate-card">
+    <img class="gate-icon" src="icon-180.png" alt="">
+    <h1 class="gate-title">CVFR Nav</h1>
+    <p class="gate-text">Sign in with the account your CVFR Nav app uses — Apple on an iPhone or iPad, Google on Android.</p>
+    <div id="apple-sign-in-button"></div>
+    <button class="button gate-google" id="google-sign-in" hidden>Sign in with Google</button>
+        <p class="footnote gate-sync" id="gate-sync">Plans sync within one account only: Apple devices with Apple, Android with Google — the two don't sync with each other.</p>
+        <div class="gate-signed-in" id="gate-signed-in" hidden>
+      <p class="gate-text">Signed in as <strong id="gate-signed-in-as"></strong></p>
+      <div class="gate-actions">
+        <button class="button filled" id="gate-retry">Try again</button>
+        <button class="button" id="gate-sign-out">Sign out</button>
+      </div>
+    </div>
+    <p class="footnote" id="gate-note"></p>
+    <p class="footnote" id="gate-why" hidden></p>
+        <p class="footnote gate-rights" id="gate-rights">© 2026 idra Technologies Ltd. All rights reserved. For personal use only. This app may not be copied or redistributed without permission. Third-party data (OpenStreetMap, Copernicus, the aviation authorities' publications) stays under its own terms, credited where shown.</p>
+  </div>
+</div>
+<div class="app" id="app" hidden>
+  <header class="toolbar">
+    <div class="brand"><span class="brand-mark"></span>CVFR Nav</div>
+    <nav class="segmented" role="tablist" aria-label="Section" id="sections"></nav>
+    <div class="toolbar-right">
+      <span class="status" id="status">Loading the core…</span>
+      <span class="account" id="account"></span>
+      <div id="apple-sign-out-button"></div>
+      <button class="button plain small" id="sign-out" hidden>Sign out</button>
+      <button class="icon-button" id="open-settings" title="Settings" aria-label="Settings"><svg><use href="vendor/lucide/settings.svg#lucide"/></svg></button>
+    </div>
+  </header>
+
+    <aside class="sidebar flights-side" id="flights-side" hidden></aside>
+  <aside class="sidebar plans-side" id="plans-side">
+    <div class="sidebar-head">
+      <h1 class="large-title">Plans</h1>
+      <button class="icon-button" id="new-plan" title="New plan" aria-label="New plan"><svg><use href="vendor/lucide/plus.svg#lucide"/></svg></button>
+    </div>
+    <ul class="grouped plans" id="plans"></ul>
+    <p class="footnote" id="sync-note">Kept in this browser only</p>
+  </aside>
+
+  <main class="stage">
+    <canvas id="map" aria-label="The map"></canvas>
+    <div class="map-controls">
+      <div class="pill-group">
+        <label class="pill"><input type="checkbox" id="names-he" checked><span>Hebrew names</span></label>
+        <label class="pill"><input type="checkbox" id="military"><span>Military routes</span></label>
+      </div>
+    </div>
+    <div class="credit" id="credit"></div>
+
+    <section class="sheet" id="view-page" data-view="page" hidden>
+      <div class="sheet-body page" id="planpage"></div>
+    </section>
+
+    <section class="sheet" id="view-flights" data-view="flights" hidden>
+      <div class="sheet-body page flights" id="flights"></div>
+    </section>
+
+    <section class="sheet" id="view-weather" data-view="weather" hidden>
+      <div class="sheet-body page weather" id="weather"></div>
+    </section>
+
+    <section class="sheet" id="view-navmap" data-view="navmap" hidden>
+      <div class="sheet-bar">
+        <div class="navmap-options" id="navmap-options"></div>
+        <span class="footnote" id="navmap-note"></span>
+        <button class="button filled" id="print"><svg><use href="vendor/lucide/printer.svg#lucide"/></svg>Print</button>
+      </div>
+      <div class="sheet-body navmap" id="navmap"></div>
+    </section>
+  </main>
+
+  <aside class="inspector" id="view-build" data-view="build">
+    <div class="inspector-head">
+      <h2 class="title">Route</h2>
+      <div class="inspector-actions">
+        <button class="icon-button" id="undo" title="Undo" aria-label="Undo"><svg><use href="vendor/lucide/undo-2.svg#lucide"/></svg></button>
+        <button class="icon-button" id="reverse" title="Reverse" aria-label="Reverse"><svg><use href="vendor/lucide/arrow-left-right.svg#lucide"/></svg></button>
+        <button class="icon-button" id="clear" title="Clear" aria-label="Clear"><svg><use href="vendor/lucide/trash-2.svg#lucide"/></svg></button>
+      </div>
+    </div>
+    <div class="grouped fields">
+      <label class="row"><span class="row-label">From</span><input id="from" class="row-field" autocomplete="off" placeholder="LLHZ or a name"></label>
+      <label class="row"><span class="row-label">To</span><input id="to" class="row-field" autocomplete="off" placeholder="LLIB or a name"></label>
+      <label class="row"><span class="row-label">Route</span><input id="routeline" class="row-field" autocomplete="off" placeholder="codes or names, or tap the map"></label>
+    </div>
+    <ul class="popover suggest" id="suggest" hidden></ul>
+    <div class="notice" id="notice" hidden></div>
+    <ol class="grouped route" id="route"></ol>
+    <div class="offers" id="offers"></div>
+    <div class="summary" id="summary"></div>
+    <div class="alternatives" id="alternatives"></div>
+    <div class="inspector-foot">
+      <button class="button filled wide" id="save"><svg><use href="vendor/lucide/check.svg#lucide"/></svg>Save plan</button>
+    </div>
+  </aside>
+
+  <section class="sheet modal" id="view-settings" data-view="settings" hidden>
+    <div class="sheet-card">
+      <div class="sheet-bar"><h2 class="title">Settings</h2><button class="button plain" id="close-settings">Done</button></div>
+      <div class="sheet-body" id="settings"></div>
+    </div>
+  </section>
+</div>
+<script type="module" src="app.min.js"></script>
+</body>
+</html>

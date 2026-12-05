@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.idratech.cvfrnav",
+      "sha256_cert_fingerprints": [
+        "A8:F6:59:9D:75:33:7C:6D:C8:77:F4:1D:A1:E1:18:4F:36:11:0B:D7:9C:8A:B4:FF:A2:A1:F0:82:AB:90:2F:4C",
+        "82:F4:16:57:5C:B9:6F:5E:F8:27:98:E7:49:D6:4C:95:3A:3E:80:0C:47:3C:B1:11:20:47:5F:13:B4:4A:80:B2",
+        "12:6A:D2:9B:12:57:30:2F:63:88:04:44:70:A6:F0:19:E8:01:90:AA:B4:D3:0C:A5:7D:1E:AF:86:96:F9:A3:87"
+      ]
+    }
+  }
+]
