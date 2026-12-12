@@ -1,0 +1,1 @@
+Inter 5.3.0 (https://rsms.me/inter/), SIL Open Font License 1.1 — the latin variable weight file as @fontsource-variable/inter publishes it. Served to machines without the system font (-apple-system, system-ui come first).

@@ -1,0 +1,1 @@
+Lucide 1.80.0 (https://lucide.dev), ISC — the icons used, as lucide-static publishes them, with one addition: id="lucide" on each root <svg>, so the page can reference an icon by <use href="…svg#lucide">.
