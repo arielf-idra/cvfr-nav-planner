@@ -1,0 +1,1 @@
+@bjorn3/browser_wasi_shim 0.4.2 (https://github.com/bjorn3/browser_wasi_shim), MIT OR Apache-2.0 — the dist/ ES modules as published, unchanged. The WASI preview 1 system calls the core's WebAssembly needs (the clock, random bytes, stdout/stderr), in the browser.

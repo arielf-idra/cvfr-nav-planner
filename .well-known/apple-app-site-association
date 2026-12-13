@@ -1,0 +1,26 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "W3Q4HU2QF5.com.arielfeldman.cvfrnav"
+        ],
+        "components": [
+          {
+            "/": "/cfi-connect",
+            "?": {
+              "code": "*",
+              "state": "*"
+            },
+            "comment": "The CFI app's connect link back"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "W3Q4HU2QF5.com.arielfeldman.cvfrnav"
+    ]
+  }
+}

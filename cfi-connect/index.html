@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="© 2026 idra Technologies Ltd. All rights reserved.">
+<title>CVFR Nav</title>
+<!-- The CFI app's connect link lands here in a browser without the app (docs/research/cfi-link.md, contract §1): the page
+     reads nothing, sends nothing, and takes the one-time code off the address bar (cfi-connect/connect.js). With the app
+     installed the link opens it instead (apple-app-site-association / assetlinks.json under /.well-known). -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F2F2F7; color: #000; font: 16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .card { max-width: 380px; margin: 16px; padding: 36px 28px; background: #fff; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.14), 0 1px 2px rgba(0,0,0,.08); text-align: center; }
+  .icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  h1 { margin: 14px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  p { margin: 0 0 8px; color: rgba(60,60,67,.6); font-size: 15px; }
+  .footnote { margin-top: 18px; font-size: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #000; color: #fff; }
+    .card { background: #1C1C1E; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+    p { color: rgba(235,235,245,.6); }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="../icon-180.png" alt="">
+  <h1>CVFR Nav</h1>
+  <p id="lead">Open CVFR Nav on your phone or tablet to finish connecting.</p>
+  <p>The connection starts in CVFR Nav: open CVFR Nav → Settings → CFI app → Connect to the CFI app, on the device you fly with.</p>
+  <p class="footnote">© 2026 idra Technologies Ltd. All rights reserved.</p>
+</div>
+<script src="connect.js"></script>
+</body>
+</html>
